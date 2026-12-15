@@ -62,7 +62,7 @@ val micrometerPrometheusVersion = "1.18.0"
 val httpClientVersion = "5.6.6"
 val httpCoreVersion = "5.5.1"
 val kafkaAppender = "0.2.0-RC2"
-val lz4JavaVersion = "1.16.0"
+val kafkaClientVersion = "4.4.0"
 
 // CVE Security dependencies
 val jackson2DatabindVersion = "2.22.3"
@@ -84,10 +84,11 @@ dependencies {
   implementation("org.apache.httpcomponents.core5:httpcore5-h2:$httpCoreVersion")
   implementation("org.apache.httpcomponents.core5:httpcore5:$httpCoreVersion")
   implementation("com.github.danielwegener:logback-kafka-appender:$kafkaAppender") {
-    exclude(group = "org.lz4", module = "lz4-java")
+    exclude(group = "org.apache.kafka", module = "kafka-clients")
+  }
+  implementation("org.apache.kafka:kafka-clients:$kafkaClientVersion") {
     exclude(group = "org.xerial.snappy", module = "snappy-java")
   }
-  implementation("at.yawk.lz4:lz4-java:$lz4JavaVersion")
 
   // CVE Security dependencies
   implementation("com.fasterxml.jackson.core:jackson-databind:$jackson2DatabindVersion")
